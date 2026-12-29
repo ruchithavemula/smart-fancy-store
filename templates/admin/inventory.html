@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% from "macros.html" import csrf %}{% block body %}<h1>Inventory</h1><form method="post" class="row g-2 mb-3">{{csrf()}}
+<div class="col-md-4"><select class="form-select" name="product_id">{% for p in products %}<option value="{{p.id}}">{{p.name}}: {{p.stock}}{{' (low)' if p.stock<=p.reorder_level}}</option>{% endfor %}</select></div>
+<div class="col-md-2"><select class="form-select" name="direction"><option value="increase">Increase</option><option value="decrease">Decrease</option></select></div>
+<div class="col-md-2"><input class="form-control" type="number" min="1" name="quantity" placeholder="Quantity" required></div><div class="col-md-2"><input class="form-control" name="reason" placeholder="Reason" required></div><div class="col-md-2"><button class="btn btn-primary w-100">Update stock</button></div></form>
+<h2 class="h4">Current stock</h2><table class="table">{% for p in products %}<tr class="{{'table-warning' if p.stock<=p.reorder_level}}"><td>{{p.name}}</td><td>{{p.stock}}</td></tr>{% endfor %}</table>
+<h2 class="h4">Stock movements (latest 50)</h2><table class="table">{% for h in history %}<tr><td>{{h.created.strftime('%d-%m %H:%M')}}</td><td>{{h.product.name}}</td><td>{{'%+d'|format(h.change)}}</td><td>{{h.reason}}</td></tr>{% endfor %}</table>{% endblock %}

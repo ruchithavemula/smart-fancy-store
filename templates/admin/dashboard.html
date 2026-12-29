@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block body %}<h1>Dashboard</h1><div class="row g-3 mb-4">{% for k,v in stats.items() %}<div class="col-6 col-lg-2"><div class="card p-3 h-100">{{k}}<b class="h3">{{v}}</b></div></div>{% endfor %}</div>
+{% if low %}<div class="alert alert-warning">Low stock: {% for p in low %}{{p.name}} ({{p.stock}}){{', ' if not loop.last}}{% endfor %}</div>{% endif %}
+{% include "admin/chart.html" %}<h2 class="h4">Recent sales</h2>{% include "admin/sales_table.html" %}{% endblock %}
+{% block js %}<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>{% endblock %}

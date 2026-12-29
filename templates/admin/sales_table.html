@@ -1,0 +1,1 @@
+<div class="table-responsive"><table class="table"><tr><th>Invoice</th><th>Date</th><th>Total</th></tr>{% for s in sales %}<tr><td><a href="{{url_for('admin.invoice',id=s.id)}}">{{s.invoice}}</a></td><td>{{s.created.strftime('%d-%m-%Y')}}</td><td>₹{{s.total}}</td></tr>{% else %}<tr><td colspan="3">No sales yet.</td></tr>{% endfor %}</table></div>

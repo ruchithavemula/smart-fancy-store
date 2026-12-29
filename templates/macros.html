@@ -1,0 +1,6 @@
+{% macro csrf() %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endmacro %}
+{% macro cards(products) %}<div class="row g-3">{% for p in products %}<div class="col-6 col-lg-3"><a class="card h-100 item" href="{{url_for('shop.product',id=p.id)}}">
+<img src="{{url_for('static',filename='uploads/'+(p.image or 'placeholder.svg'))}}" alt="{{p.name}}"><div class="card-body">
+<h3 class="h6">{{p.name}}</h3><div>{{p.category.name}}</div><strong>₹{{p.price}}</strong>
+<div class="{{'text-success' if p.stock else 'text-danger'}}">{{'In stock' if p.stock else 'Out of stock'}}</div></div></a></div>
+{% else %}<p>No products found. Try another search.</p>{% endfor %}</div>{% endmacro %}

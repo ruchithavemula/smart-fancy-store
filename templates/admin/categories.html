@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% from "macros.html" import csrf %}{% block body %}<h1>Categories</h1><form method="post" class="input-group mb-3">{{csrf()}}<input class="form-control" name="name" placeholder="New category" required><button class="btn btn-primary">Add category</button></form>
+{% for c in categories %}<div class="card p-3 mb-2"><form method="post" class="input-group">{{csrf()}}<input type="hidden" name="id" value="{{c.id}}"><input class="form-control" name="name" value="{{c.name}}"><button class="btn btn-outline-primary">Rename</button><button class="btn btn-outline-danger" name="delete" value="1">Delete</button></form>
+<div>{% for p in c.products %}{{p.name}}{{', ' if not loop.last}}{% else %}No products{% endfor %}</div></div>{% endfor %}{% endblock %}

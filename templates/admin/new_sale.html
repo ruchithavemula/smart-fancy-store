@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% from "macros.html" import csrf %}{% block body %}<h1>New sale</h1><form method="post" id="sale">{{csrf()}}<div id="rows"><div class="row g-2 mb-2 line">
+<div class="col-8"><select class="form-select" name="product_id">{% for p in products %}<option value="{{p.id}}" data-price="{{p.price}}">{{p.name}} (₹{{p.price}}, {{p.stock}} left)</option>{% endfor %}</select></div>
+<div class="col-4"><input class="form-control" type="number" min="1" name="quantity" value="1" required></div></div></div>
+<button type="button" class="btn btn-outline-primary" id="add">Add another item</button><p class="h4 my-3">Total: ₹<span id="total">0.00</span></p><button class="btn btn-primary">Save sale</button></form>{% endblock %}

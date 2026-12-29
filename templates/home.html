@@ -1,0 +1,40 @@
+
+{% extends "base.html" %}
+{% from "macros.html" import cards %}
+{% block body %}
+
+<section class="hero">
+    <div>
+        <h1>Bangles, beauty and little gifts</h1>
+        <p>Browse what Sri Vijaya Sai Agencies has in the store, then ask us about it.</p>
+        <a class="btn btn-primary" href="{{ url_for('shop.catalogue') }}">Browse catalogue</a>
+    </div>
+
+    <div class="hero-image-container">
+        <img src="{{ url_for('static', filename='uploads/bangles-banner.png') }}"
+             alt="Beautiful decorative bangles"
+             class="hero-image">
+    </div>
+</section>
+
+<h2 class="h4 mt-4">Categories</h2>
+<p>
+    {% for c in categories %}
+        <a class="btn btn-outline-primary m-1"
+           href="{{ url_for('shop.catalogue', category=c.id) }}">
+            {{ c.name }}
+        </a>
+    {% endfor %}
+</p>
+
+<h2 class="h4">Featured products</h2>
+{{ cards(products) }}
+
+{% include "enquiry_form.html" %}
+
+<p class="mt-4">
+    Visit us: Sri Vijaya Sai Agencies, Yerragunta,
+    Bhadradri Kothagudem District, Telangana.
+</p>
+
+{% endblock %}

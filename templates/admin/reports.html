@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block body %}<h1>Reports</h1><p class="h4">Total sales: ₹{{total}}</p><a class="btn btn-primary" href="{{url_for('admin.export')}}">Download CSV</a>
+{% include "admin/chart.html" %}<h2 class="h4">Monthly summary</h2><ul>{% for m,t in months.items() %}<li>{{m}}: ₹{{'%.2f'|format(t)}}</li>{% endfor %}</ul>
+<h2 class="h4">Low stock</h2><ul>{% for p in low %}<li>{{p.name}}: {{p.stock}}</li>{% else %}<li>Nothing is low.</li>{% endfor %}</ul><h2 class="h4">Sales history</h2>{% include "admin/sales_table.html" %}{% endblock %}
+{% block js %}<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>{% endblock %}

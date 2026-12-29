@@ -1,0 +1,9 @@
+<form id="enquiry" method="post" action="{{url_for('shop.enquiry')}}" class="card p-4 row g-3 flex-row mt-4">
+<h2 class="h4">Ask about a product</h2><input type="hidden" name="csrf_token" value="{{csrf_token()}}">
+<div class="col-md-4"><input class="form-control" name="name" placeholder="Your name" maxlength="80" required></div>
+<div class="col-md-4"><input class="form-control" name="mobile" placeholder="Mobile number" pattern="[6-9][0-9]{9}" required></div>
+<div class="col-md-4"><input class="form-control" type="email" name="email" placeholder="Email (optional)"></div>
+<div class="col-md-8"><select class="form-select" name="product_id">{% for x in choices %}<option value="{{x.id}}">{{x.name}}</option>{% endfor %}</select></div>
+<div class="col-md-4"><input class="form-control" type="number" min="1" name="quantity" value="1" required></div>
+<div class="col-12"><textarea class="form-control" name="message" placeholder="Message" maxlength="500"></textarea></div>
+<div><button class="btn btn-primary">Send enquiry</button></div></form>
